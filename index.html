@@ -59,6 +59,7 @@ body.yalda .yaldaBanner::after{content:'';position:absolute;inset:0;pointer-even
   radial-gradient(1.5px 1.5px at 92% 58%, rgba(255,240,220,.4), transparent 60%),
   radial-gradient(1px 1px at 60% 34%, rgba(255,240,220,.3), transparent 60%)}
 .yaldaBanner svg{width:48px;height:48px;flex-shrink:0;position:relative;z-index:1}
+.yaldaBanner[data-go]{cursor:pointer}
 .yaldaBanner .ybTxt{position:relative;z-index:1}
 .yaldaBanner b{font-size:16px;display:block;margin-bottom:3px}
 .yaldaBanner span{font-size:12.5px;color:#ffe3cd;display:block;line-height:1.9}
@@ -215,6 +216,7 @@ label.fl{display:block;font-size:12.5px;color:var(--hint);margin:12px 0 6px}
 .fcBottomFlip{z-index:8;transform-origin:50% 0%;background:linear-gradient(180deg,#241b0e,#1c150a);transform:rotateX(90deg)}
 .fcLbl{font-size:10.5px;font-weight:700;color:#a06a20;letter-spacing:.2px}
 .ic8{background:linear-gradient(135deg,#1d8a5a,#0e4f33)}
+.ic9{background:linear-gradient(135deg,#a51e30,#e35555)}
 /* شیت تماس با ما */
 #ctBack{position:fixed;inset:0;background:rgba(20,30,25,.5);z-index:95;display:none}
 #ctBack.on{display:block}
@@ -326,9 +328,9 @@ select,input[type=number],input[type=text]{
   <section class="view active" id="v-home">
     <div class="hero">
       <b>جعبه‌ابزار تصویر</b>
-      <span>هفت ابزار کاربردی برای آماده‌سازی عکس‌هایتان: فشرده‌سازی، تغییر اندازه، کارت‌ساز، تبدیل به PDF، آواتارساز، کیفیت‌افزا و بنرساز کانال. همه پردازش‌ها روی همین دستگاه انجام می‌شود و عکس شما هیچ‌جا آپلود نمی‌گردد.</span>
+      <span>هشت ابزار کاربردی برای آماده‌سازی عکس‌هایتان: فشرده‌سازی، تغییر اندازه، کارت‌ساز، کارت‌ساز تبریک یلدا، تبدیل به PDF، آواتارساز، کیفیت‌افزا و بنرساز کانال. همه پردازش‌ها روی همین دستگاه انجام می‌شود و عکس شما هیچ‌جا آپلود نمی‌گردد.</span>
     </div>
-    <div class="yaldaBanner" aria-hidden="false">
+    <div class="yaldaBanner" data-go="yalda" aria-hidden="false">
       <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <path d="M23 3c1.5 2.5 4 3.6 7 3.2-1.6 1.5-2.6 3-2.8 4.8l-4.4-.4c-.4-2.6.2-5.2.2-7.6z" fill="#f2c14e"/>
         <path d="M24 11c9 0 16 6.3 16 14.4C40 33.6 32.8 41 24 41S8 33.6 8 25.4C8 17.3 15 11 24 11z" fill="#e35555"/>
@@ -355,6 +357,10 @@ select,input[type=number],input[type=text]{
       <div class="tool" data-go="card">
         <div class="ic ic3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10"/><path d="M7 13h7"/><path d="M7 17h4"/></svg></div>
         <b>کارت‌ساز</b><span>ساخت کارت تصویری زیبا از متن شما برای انتشار در کانال؛ با چند طرح آماده</span>
+      </div>
+      <div class="tool" data-go="yalda">
+        <div class="ic ic9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7"/><path d="M12 6.5c.3-1.7 1.5-3 3.5-3.3-.2 1.3-.9 2.4-2 3.1"/><path d="M9.3 12h.01M14.7 12.8h.01M11.2 15.5h.01"/></svg></div>
+        <b>کارت‌ساز تبریک یلدا</b><span>کارت تبریک شخصی‌شدهٔ یلدا با قالب‌های انار، هندونه و سفره؛ نام و متن دلخواهتان را بگذارید</span>
       </div>
       <div class="tool" data-go="pdf">
         <div class="ic ic4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v5h5"/><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div>
@@ -397,7 +403,7 @@ select,input[type=number],input[type=text]{
         </div>
       </div>
     </div>
-    <div class="foot">پشتیبانی: <a id="supportLink" href="#" target="_blank" rel="noopener"></a><span style="opacity:.6"> · نسخه ۵.۶</span></div>
+    <div class="foot">پشتیبانی: <a id="supportLink" href="#" target="_blank" rel="noopener"></a><span style="opacity:.6"> · نسخه ۵.۷</span></div>
   </section>
 
   <!-- فشرده‌سازی -->
@@ -559,6 +565,43 @@ select,input[type=number],input[type=text]{
       <div id="cardBgWrap" style="display:none;margin-top:10px">
         <img class="thumb" id="cardBgThumb">
         <button class="chip" id="cardBgRm" style="margin-top:8px">حذف تصویر پس‌زمینه</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- کارت‌ساز تبریک یلدا -->
+  <section class="view" id="v-yalda">
+    <div class="sec stickyPrev">
+      <h2>پیش‌نمایش زنده</h2>
+      <img class="thumb" id="yaldaPreview" style="max-height:140px;object-fit:contain">
+    </div>
+    <div class="sec">
+      <h2>۱. قالب کارت</h2>
+      <div class="row" id="yaldaTplRow">
+        <button class="chip on" data-t="0">انار سرخ</button>
+        <button class="chip" data-t="1">هندونه</button>
+        <button class="chip" data-t="2">سفرهٔ یلدا</button>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>۲. نام و متن تبریک</h2>
+      <label class="fl">نام روی کارت (اختیاری)</label>
+      <input type="text" id="yaldaName" style="width:100%" placeholder="مثلاً: سارا">
+      <label class="fl">متن تبریک</label>
+      <textarea id="yaldaText" placeholder="متن دلخواه شما...">بلندترین شب سال، گرم‌ترین لحظه‌ها؛ شب یلدایتان مبارک</textarea>
+      <div class="subAcc closed">
+        <button type="button" class="saHead">متن‌های آماده تبریک یلدا<span class="saAr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="saBody">
+          <div class="row" id="yaldaTextChips" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>۳. اندازه کارت</h2>
+      <div class="row" id="yaldaSizeRow">
+        <button class="chip on" data-cs="1080x1350">پست کانال (۱۰۸۰×۱۳۵۰)</button>
+        <button class="chip" data-cs="1080x1080">مربع (۱۰۸۰×۱۰۸۰)</button>
+        <button class="chip" data-cs="1080x608">افقی (۱۰۸۰×۶۰۸)</button>
       </div>
     </div>
   </section>
@@ -1136,9 +1179,9 @@ function downloadBlob(blob, name){
 }
 
 /* ===== مسیریابی ===== */
-const TITLES = { home:'', compress:'فشرده‌سازی هوشمند', resize:'تغییر اندازه', card:'کارت‌ساز', pdf:'عکس به PDF', avatar:'آواتارساز', enhance:'کیفیت‌افزا' };
+const TITLES = { home:'', compress:'فشرده‌سازی هوشمند', resize:'تغییر اندازه', card:'کارت‌ساز', yalda:'کارت‌ساز تبریک یلدا', pdf:'عکس به PDF', avatar:'آواتارساز', enhance:'کیفیت‌افزا' };
 let currentView = 'home';
-const TOOL_TAG = { compress:'فشرده‌سازی', resize:'تغییر اندازه', card:'کارت‌ساز', pdf:'عکس به PDF', avatar:'آواتارساز', enhance:'کیفیت‌افزا', banner:'بنرساز' };
+const TOOL_TAG = { compress:'فشرده‌سازی', resize:'تغییر اندازه', card:'کارت‌ساز', yalda:'کارت یلدا', pdf:'عکس به PDF', avatar:'آواتارساز', enhance:'کیفیت‌افزا', banner:'بنرساز' };
 function setToolTag(name){
   const tag = $('#toolTag');
   if (TOOL_TAG[name]){ tag.textContent = TOOL_TAG[name]; tag.style.display = 'block'; }
@@ -1163,6 +1206,8 @@ function showView(name){
   if (name === 'compress') setMainAction('فشرده‌سازی و دانلود', runCompress);
   if (name === 'resize')   setMainAction('اعمال و دانلود', runResize);
   if (name === 'card')     setMainAction('ساخت و دانلود کارت', runCard);
+  if (name === 'yalda')    setMainAction('ساخت و دانلود کارت یلدا', runYaldaCard);
+  if (name === 'yalda')    renderYaldaPreview();
   if (name === 'pdf')      setMainAction('ساخت PDF', runPdf);
   if (name === 'avatar')   setMainAction('ساخت آواتار و دانلود', runAvatar);
   if (name === 'enhance')  setMainAction('اعمال و مقایسه', runEnhance);
@@ -1170,7 +1215,7 @@ function showView(name){
   if (name === 'banner')   renderBanner();
   if (name === 'card')     renderCardPreview();
 }
-$$('.tool[data-go]').forEach(t => t.addEventListener('click', () => { haptic(); showView(t.dataset.go); }));
+$$('[data-go]').forEach(t => t.addEventListener('click', () => { haptic(); showView(t.dataset.go); }));
 $('#backBtn').addEventListener('click', goHome);
 
 /* ===== انتخاب فایل ===== */
@@ -1997,6 +2042,276 @@ async function runCard(){
     const blob = await toBlob(c, 'image/png');
     downloadBlob(blob, 'card-' + Date.now() + '.png');
     finishTool('#cardPreview', 'تبریک میگم! کارت ساخته و دانلود شد 🎉');
+  }catch(e){ alertMsg('ساخت کارت ناموفق بود.'); }
+  mainBusy(false);
+}
+
+/* ===== کارت‌ساز تبریک یلدا ===== */
+const YALDA_TPLS = [
+  { name:'انار سرخ',  g:['#5c0e1e','#a51e30'], text:'#fff3e8', sign:'rgba(255,228,214,.92)', deco:'tplPome' },
+  { name:'هندونه',    g:['#0b3d2c','#177a4c'], text:'#f7fff4', sign:'rgba(214,255,230,.88)', deco:'tplMelon' },
+  { name:'سفرهٔ یلدا', g:['#2a0f0a','#5c1f12'], text:'#ffe9c9', sign:'rgba(255,225,190,.9)',  deco:'tplSofreh' }
+];
+/* برش هندونه: نیم‌دایره با پوست سبز، لایهٔ سفید، گوشت سرخ و تخمه */
+function yMelonSlice(x, cx, cy, r, rot){
+  x.save();
+  x.translate(cx, cy);
+  x.rotate(rot || 0);
+  x.shadowColor = 'rgba(0,30,10,.35)';
+  x.shadowBlur = r * 0.3;
+  x.shadowOffsetY = r * 0.06;
+  x.fillStyle = '#1c7a3d';
+  x.beginPath(); x.arc(0, 0, r, 0, Math.PI); x.closePath(); x.fill();
+  x.shadowColor = 'transparent';
+  x.fillStyle = '#f2ffe9';
+  x.beginPath(); x.arc(0, 0, r * 0.9, 0, Math.PI); x.closePath(); x.fill();
+  const fg = x.createRadialGradient(0, r * 0.15, r * 0.1, 0, 0, r * 0.82);
+  fg.addColorStop(0, '#ff6b81'); fg.addColorStop(0.7, '#e8384f'); fg.addColorStop(1, '#c02036');
+  x.fillStyle = fg;
+  x.beginPath(); x.arc(0, 0, r * 0.82, 0, Math.PI); x.closePath(); x.fill();
+  x.fillStyle = '#241a12';
+  for (let i = 0; i < 5; i++){
+    const a = Math.PI * (0.18 + i * 0.16), rr = r * (0.35 + (i % 2) * 0.22);
+    x.save();
+    x.translate(Math.cos(a) * rr, Math.sin(a) * rr);
+    x.rotate(a + Math.PI / 2);
+    x.beginPath(); x.ellipse(0, 0, r * 0.045, r * 0.07, 0, 0, 7); x.fill();
+    x.restore();
+  }
+  x.restore();
+}
+/* شمع یلدایی با هالهٔ گرم */
+function yCandle(x, cx, cy, s){
+  x.save();
+  const gl = x.createRadialGradient(cx, cy - s * 1.6, s * 0.1, cx, cy - s * 1.6, s * 2.6);
+  gl.addColorStop(0, 'rgba(255,200,120,.5)'); gl.addColorStop(1, 'rgba(255,200,120,0)');
+  x.fillStyle = gl;
+  x.beginPath(); x.arc(cx, cy - s * 1.6, s * 2.6, 0, 7); x.fill();
+  const bg = x.createLinearGradient(cx - s * 0.5, 0, cx + s * 0.5, 0);
+  bg.addColorStop(0, '#e8d5a8'); bg.addColorStop(0.5, '#f7ecd2'); bg.addColorStop(1, '#d8c290');
+  x.fillStyle = bg;
+  x.fillRect(cx - s * 0.5, cy - s * 1.3, s, s * 1.3);
+  x.strokeStyle = 'rgba(200,140,60,.55)';
+  x.lineWidth = Math.max(1, s * 0.06);
+  x.beginPath(); x.moveTo(cx - s * 0.5, cy - s * 0.9); x.lineTo(cx + s * 0.5, cy - s * 0.75); x.stroke();
+  x.beginPath(); x.moveTo(cx - s * 0.5, cy - s * 0.55); x.lineTo(cx + s * 0.5, cy - s * 0.4); x.stroke();
+  const fg = x.createRadialGradient(cx, cy - s * 1.55, s * 0.05, cx, cy - s * 1.5, s * 0.5);
+  fg.addColorStop(0, '#fff3c4'); fg.addColorStop(0.55, '#ffb347'); fg.addColorStop(1, 'rgba(255,120,40,0)');
+  x.fillStyle = fg;
+  x.beginPath();
+  x.moveTo(cx, cy - s * 2.05);
+  x.quadraticCurveTo(cx + s * 0.42, cy - s * 1.55, cx, cy - s * 1.28);
+  x.quadraticCurveTo(cx - s * 0.42, cy - s * 1.55, cx, cy - s * 2.05);
+  x.fill();
+  x.restore();
+}
+/* کاسهٔ آجیل و تنقلات سفره */
+function yNutBowl(x, cx, cy, r){
+  x.save();
+  x.shadowColor = 'rgba(30,5,5,.4)';
+  x.shadowBlur = r * 0.25;
+  x.shadowOffsetY = r * 0.05;
+  x.fillStyle = '#7a3d2a';
+  x.beginPath(); x.ellipse(cx, cy, r, r * 0.62, 0, 0, Math.PI); x.closePath(); x.fill();
+  x.shadowColor = 'transparent';
+  x.fillStyle = '#96482e';
+  x.beginPath(); x.ellipse(cx, cy, r, r * 0.16, 0, 0, 7); x.fill();
+  const cols = ['#d9a441', '#b0722d', '#e8c98a', '#8f5a2b'];
+  const rnd = yRand(55);
+  for (let i = 0; i < 12; i++){
+    x.fillStyle = cols[i % 4];
+    x.beginPath();
+    x.arc(cx + (rnd() * 2 - 1) * r * 0.78, cy - rnd() * r * 0.5 - r * 0.05, r * 0.11, 0, 7);
+    x.fill();
+  }
+  x.restore();
+}
+/* کتاب کوچک حافظ برای سفره */
+function yBook(x, cx, by, w){
+  x.save();
+  const h = w * 0.72;
+  x.shadowColor = 'rgba(20,5,5,.4)';
+  x.shadowBlur = w * 0.2;
+  x.shadowOffsetY = w * 0.04;
+  x.fillStyle = '#3a5c40';
+  roundRectPath(x, cx - w / 2, by - h, w, h, w * 0.06); x.fill();
+  x.shadowColor = 'transparent';
+  x.fillStyle = '#e8d5a8';
+  roundRectPath(x, cx - w / 2 + w * 0.07, by - h + h * 0.1, w * 0.86, h * 0.8, w * 0.04); x.fill();
+  x.strokeStyle = 'rgba(120,80,40,.5)';
+  x.lineWidth = Math.max(1, w * 0.02);
+  x.beginPath(); x.moveTo(cx, by - h * 0.82); x.lineTo(cx, by - h * 0.14); x.stroke();
+  for (let i = 0; i < 3; i++){
+    const ly = by - h * 0.68 + i * h * 0.2;
+    x.beginPath(); x.moveTo(cx - w * 0.32, ly); x.lineTo(cx - w * 0.08, ly); x.stroke();
+    x.beginPath(); x.moveTo(cx + w * 0.08, ly); x.lineTo(cx + w * 0.32, ly); x.stroke();
+  }
+  x.restore();
+}
+/* قالب انار سرخ */
+DECO.tplPome = function(x, W, H){
+  const rnd = yRand(1408);
+  for (let i = 0; i < 28; i++){
+    yDot(x, rnd() * W, rnd() * H, (0.0015 + rnd() * 0.003) * W, '#ffd9a8', 0.1 + rnd() * 0.25);
+  }
+  const gg = x.createRadialGradient(W / 2, H * 0.42, W * 0.05, W / 2, H * 0.45, W * 0.8);
+  gg.addColorStop(0, 'rgba(255,190,140,.16)'); gg.addColorStop(1, 'rgba(255,190,140,0)');
+  x.fillStyle = gg; x.fillRect(0, 0, W, H);
+  yPome(x, W * 0.13, H * 0.9, W * 0.15, 0.1, true);
+  yPome(x, W * 0.32, H * 0.98, W * 0.08, -0.25, false);
+  yLeaf(x, W * 0.26, H * 0.82, W * 0.11, -0.35, '#1f6b46');
+  yLeaf(x, W * 0.05, H * 0.78, W * 0.1, -2.2, '#2a8a5c');
+  yLeaf(x, W * 0.38, H * 0.92, W * 0.09, -0.9, '#1f6b46');
+  yPome(x, W * 0.9, H * 0.1, W * 0.055, 2.6, false);
+  yLeaf(x, W * 0.83, H * 0.07, W * 0.055, 2.8, '#1f6b46');
+  for (let i = 0; i < 10; i++){
+    const a = rnd() * Math.PI * 2, rr = W * (0.3 + rnd() * 0.18);
+    x.save();
+    x.globalAlpha = 0.2 + rnd() * 0.25;
+    x.fillStyle = '#ff8fa0';
+    x.beginPath();
+    x.arc(W / 2 + Math.cos(a) * rr, H * 0.45 + Math.sin(a) * rr * 0.8, W * 0.003 + rnd() * W * 0.004, 0, 7);
+    x.fill();
+    x.restore();
+  }
+};
+/* قالب هندونه */
+DECO.tplMelon = function(x, W, H){
+  const rnd = yRand(606);
+  for (let i = 0; i < 26; i++){
+    yDot(x, rnd() * W, rnd() * H, (0.0012 + rnd() * 0.0025) * W, '#ffe9b8', 0.12 + rnd() * 0.3);
+  }
+  yMelonSlice(x, W * 0.85, H * 0.97, W * 0.16, 0.12);
+  yMelonSlice(x, W * 0.14, W * 0.085, W * 0.085, Math.PI);
+  yPome(x, W * 0.1, H * 0.94, W * 0.06, 0.2, false);
+  yLeaf(x, W * 0.19, H * 0.9, W * 0.07, -0.5, '#1f6b46');
+  yLeaf(x, W * 0.05, H * 0.87, W * 0.06, -2.1, '#2a8a5c');
+};
+/* قالب سفرهٔ یلدا: سفره، شمع، کاسهٔ آجیل، هندونه، انار و کتاب */
+DECO.tplSofreh = function(x, W, H){
+  const rnd = yRand(728);
+  for (let i = 0; i < 30; i++){
+    ySparkle(x, rnd() * W, rnd() * H * 0.62, (0.0015 + rnd() * 0.003) * W, '#ffe9b8', 0.15 + rnd() * 0.4);
+  }
+  const glow = x.createRadialGradient(W * 0.5, H * 0.78, W * 0.02, W * 0.5, H * 0.78, W * 0.55);
+  glow.addColorStop(0, 'rgba(255,190,110,.16)'); glow.addColorStop(1, 'rgba(255,190,110,0)');
+  x.fillStyle = glow; x.fillRect(0, 0, W, H);
+  const ty = H - W * 0.16;
+  x.save();
+  x.fillStyle = '#f4e7cd';
+  x.beginPath();
+  x.moveTo(-W * 0.05, ty + W * 0.05);
+  x.quadraticCurveTo(W * 0.5, ty - W * 0.055, W * 1.05, ty + W * 0.05);
+  x.lineTo(W * 1.05, H + W * 0.05); x.lineTo(-W * 0.05, H + W * 0.05);
+  x.closePath(); x.fill();
+  x.strokeStyle = 'rgba(165,30,48,.5)';
+  x.lineWidth = Math.max(1, W * 0.004);
+  for (let i = 0; i < 2; i++){
+    x.beginPath();
+    x.moveTo(-W * 0.05, ty + W * 0.09 + i * W * 0.035);
+    x.quadraticCurveTo(W * 0.5, ty - W * 0.015 + i * W * 0.035, W * 1.05, ty + W * 0.09 + i * W * 0.035);
+    x.stroke();
+  }
+  x.restore();
+  yCandle(x, W * 0.5, ty + W * 0.008, W * 0.05);
+  yNutBowl(x, W * 0.17, ty + W * 0.01, W * 0.08);
+  yBook(x, W * 0.335, ty + W * 0.012, W * 0.095);
+  yMelonSlice(x, W * 0.85, ty + W * 0.008, W * 0.08, 0);
+  yPome(x, W * 0.68, ty - W * 0.03, W * 0.048, 0.1, false);
+  yLeaf(x, W * 0.74, ty - W * 0.05, W * 0.05, -0.4, '#1f6b46');
+};
+let yaldaTpl = 0, yaldaSize = '1080x1350';
+$$('#yaldaTplRow .chip').forEach(ch => ch.addEventListener('click', () => {
+  $$('#yaldaTplRow .chip').forEach(c => c.classList.remove('on'));
+  ch.classList.add('on'); yaldaTpl = +ch.dataset.t; renderYaldaPreview();
+}));
+$$('#yaldaSizeRow .chip').forEach(ch => ch.addEventListener('click', () => {
+  $$('#yaldaSizeRow .chip').forEach(c => c.classList.remove('on'));
+  ch.classList.add('on'); yaldaSize = ch.dataset.cs; renderYaldaPreview();
+}));
+$('#yaldaName').addEventListener('input', renderYaldaPreview);
+$('#yaldaText').addEventListener('input', renderYaldaPreview);
+buildYaldaTextChips('yaldaTextChips', t => {
+  $('#yaldaText').value = t.title + '\n' + t.sub;
+  renderYaldaPreview();
+});
+try{
+  Promise.all([
+    document.fonts.load('400 64px "Lalezar"'),
+    document.fonts.load('500 64px "Vazirmatn"')
+  ]).then(() => renderYaldaPreview()).catch(() => {});
+}catch(e){}
+async function drawYaldaCard(scale){
+  const [W, H] = yaldaSize.split('x').map(Number).map(v => v * scale);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const tpl = YALDA_TPLS[yaldaTpl];
+  const g = x.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, tpl.g[0]); g.addColorStop(1, tpl.g[1]);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = 'rgba(255,255,255,.06)';
+  x.beginPath(); x.arc(W * 0.88, H * 0.1, W * 0.26, 0, 7); x.fill();
+  x.beginPath(); x.arc(W * 0.08, H * 0.94, W * 0.2, 0, 7); x.fill();
+  if (DECO[tpl.deco]) DECO[tpl.deco](x, W, H);
+  const name = $('#yaldaName').value.trim();
+  const text = $('#yaldaText').value.trim();
+  const nameY = (yaldaTpl === 2) ? H - W * 0.26 : H - W * 0.085;
+  const pad = W * 0.1, maxW = W - pad * 2;
+  const fam = '"Vazirmatn", sans-serif';
+  const rtl = isRtlText(text || name);
+  x.direction = rtl ? 'rtl' : 'ltr';
+  /* تیتر «شب یلدا مبارک» با فونت تیتر */
+  const titleFs = W * (H / W > 1.1 ? 0.095 : 0.085);
+  x.font = '400 ' + titleFs + 'px "Lalezar", "Vazirmatn", sans-serif';
+  x.textAlign = 'center';
+  x.textBaseline = 'alphabetic';
+  x.fillStyle = tpl.text;
+  x.shadowColor = 'rgba(0,0,0,.3)';
+  x.shadowBlur = titleFs * 0.25;
+  x.fillText('شب یلدا مبارک', W / 2, H * 0.19);
+  x.shadowBlur = 0;
+  /* متن تبریک: اندازهٔ خودکار در فضای میان تیتر و نام */
+  const areaTop = H * 0.19 + titleFs * 0.9;
+  const areaBot = nameY - W * (name ? 0.1 : 0.06);
+  const areaH = Math.max(W * 0.12, areaBot - areaTop);
+  let fs = W * 0.055, lines = [];
+  if (text){
+    for (let i = 0; i < 24; i++){
+      x.font = '500 ' + fs + 'px ' + fam;
+      lines = wrapText(x, text, maxW);
+      if (lines.length * fs * 1.85 <= areaH || fs <= W * 0.03) break;
+      fs -= W * 0.0035;
+    }
+  }
+  x.font = '500 ' + fs + 'px ' + fam;
+  x.fillStyle = tpl.text;
+  const lh = fs * 1.85;
+  let y = areaTop + (areaH - lines.length * lh) / 2 + fs * 0.9;
+  x.shadowColor = 'rgba(0,0,0,.25)';
+  x.shadowBlur = fs * 0.2;
+  for (const ln of lines){ x.fillText(ln, W / 2, y); y += lh; }
+  x.shadowBlur = 0;
+  /* نام: «با مهر، ...» */
+  if (name){
+    x.font = '400 ' + (W * 0.038) + 'px ' + fam;
+    x.fillStyle = tpl.sign;
+    x.fillText('با مهر، ' + name, W / 2, nameY);
+  }
+  return c;
+}
+async function renderYaldaPreview(){
+  const c = await drawYaldaCard(0.35);
+  const pv = $('#yaldaPreview');
+  pv.style.display = 'block';
+  pv.src = c.toDataURL('image/png');
+}
+async function runYaldaCard(){
+  haptic('medium'); mainBusy(true);
+  try{
+    const c = await drawYaldaCard(1);
+    const blob = await toBlob(c, 'image/png');
+    downloadBlob(blob, 'yalda-card-' + Date.now() + '.png');
+    finishTool('#yaldaPreview', 'تبریک میگم! کارت یلدا ساخته و دانلود شد 🎉');
   }catch(e){ alertMsg('ساخت کارت ناموفق بود.'); }
   mainBusy(false);
 }
