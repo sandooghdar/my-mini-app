@@ -39,7 +39,7 @@ body.yalda{
     linear-gradient(180deg,#241527 0%, #2a1c2c 320px);
   background-attachment:fixed;
 }
-body.yalda header{background:transparent;border-color:rgba(240,190,170,.15)}
+body.yalda header{background:rgba(42,28,44,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:transparent}
 body.yalda .hero{
   background:linear-gradient(135deg,#8f2d38 0%,#b34a33 60%,#c96a35 100%);
   border:1px solid rgba(255,205,170,.28);
@@ -316,7 +316,6 @@ select,input[type=number],input[type=text]{
 .anarakWrap{margin:16px 0 2px;display:flex;justify-content:center}
 .anarak{position:relative;width:180px;max-width:56vw;user-select:none;-webkit-user-select:none;cursor:pointer}
 .anarak svg{width:100%;height:auto;display:block;overflow:visible}
-.anarakCap{display:block;text-align:center;font-size:12.5px;color:var(--hint);margin-top:2px;min-height:18px;transition:opacity .3s}
 .anarak .aBody{transform-origin:100px 150px;animation:aBreath 3.6s ease-in-out infinite}
 .anarak .aLid{transform-origin:center;transform:scaleY(0);animation:aBlink 5.4s infinite}
 .anarak .aArmR{transform-origin:138px 108px}
@@ -324,11 +323,12 @@ select,input[type=number],input[type=text]{
 .anarak .aMelon,.anarak .aPome,.anarak .aKnife,.anarak .aHeart{opacity:0;transition:opacity .35s}
 .anarak .aCheek{transform-origin:center;transform:scale(1)}
 .anarak .aShadow{transform-origin:100px 182px;animation:aShadow 3.6s ease-in-out infinite}
-/* قاچ هندونه */
-.anarak.s-slice .aKnife{opacity:1;animation:aCut 1.15s ease-in-out infinite}
-.anarak.s-slice .aArmR{animation:aCutArm 1.15s ease-in-out infinite}
-.anarak.s-slice .aMelon{opacity:1;animation:aMelonPop 2.3s ease-in-out infinite}
-.anarak.s-slice .aBody{animation:aBreath 3.6s ease-in-out infinite,aHop 2.3s ease-in-out infinite}
+/* بازی با هندونه و انار */
+.anarak.s-play .aMelon{opacity:1;animation:aJuggle 1.9s ease-in-out infinite}
+.anarak.s-play .aPome{opacity:1;animation:aJuggle 1.9s ease-in-out infinite;animation-delay:.95s}
+.anarak.s-play .aArmR{animation:aTossR 1.9s ease-in-out infinite}
+.anarak.s-play .aArmL{animation:aTossL 1.9s ease-in-out infinite}
+.anarak.s-play .aBody{animation:aBreath 3.6s ease-in-out infinite,aWiggle 1.9s ease-in-out infinite}
 /* خوردن انار */
 .anarak.s-eat .aPome{opacity:1}
 .anarak.s-eat .aArmR{animation:aNibble 1.7s ease-in-out infinite}
@@ -341,13 +341,28 @@ select,input[type=number],input[type=text]{
 @keyframes aShadow{0%,100%{transform:scale(1);opacity:.18}50%{transform:scale(.94);opacity:.13}}
 @keyframes aBlink{0%,91%,100%{transform:scaleY(0)}94%,97%{transform:scaleY(1)}}
 @keyframes aHop{0%,58%,100%{transform:translateY(0)}68%{transform:translateY(-8px)}80%{transform:translateY(0)}}
-@keyframes aCut{0%,100%{transform:rotate(0)}50%{transform:rotate(16deg) translateY(3px)}}
-@keyframes aCutArm{0%,100%{transform:rotate(0)}50%{transform:rotate(18deg)}}
+@keyframes aJuggle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-44px) rotate(14deg)}}
+@keyframes aTossR{0%,100%{transform:rotate(0)}50%{transform:rotate(-32deg)}}
+@keyframes aTossL{0%,100%{transform:rotate(0)}50%{transform:rotate(32deg)}}
+@keyframes aWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
 @keyframes aNibble{0%,100%{transform:rotate(0)}38%{transform:rotate(-22deg)}62%{transform:rotate(-22deg)}}
 @keyframes aChew{0%,100%{transform:scale(1)}38%{transform:scale(1.3,.85)}68%{transform:scale(1.12)}}
 @keyframes aHappy{0%,68%,100%{transform:scaleY(0)}74%,94%{transform:scaleY(1)}}
-@keyframes aMelonPop{0%,20%{transform:translateY(0)}35%{transform:translateY(-14px) rotate(-8deg)}50%{transform:translateY(0)}}
 @keyframes aFloat{0%{opacity:0;transform:translateY(8px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-30px) scale(1)}}
+
+/* کارت شعر انارک */
+.anarakPoem{position:relative;display:flex;align-items:flex-start;gap:8px;width:100%;max-width:340px;margin:10px auto 4px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);transition:opacity .35s}
+.anarakPoem.apFade{opacity:0}
+.apIcon{flex-shrink:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent2) 18%,transparent);border-radius:9px}
+.apIcon svg{width:19px;height:19px}
+.apBody{flex:1;min-width:0}
+.apVerse{font-size:13.5px;line-height:2;color:var(--text)}
+.apVerse .pYalda{color:var(--accent2);font-weight:700}
+.apMeta{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:11.5px;color:var(--hint)}
+.apPoet{font-weight:700}
+.apCopy{flex-shrink:0;width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--hint);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.apCopy svg{width:15px;height:15px}
+.apCopy.apDone{color:var(--ok);border-color:var(--ok)}
 @media (prefers-reduced-motion:reduce){.anarak *,.anarak{animation:none!important}}
 </style>
 </head>
@@ -424,27 +439,23 @@ select,input[type=number],input[type=text]{
           <g class="aArmR">
             <path d="M136 104 Q154 112 156 128" stroke="#a51e30" stroke-width="11" stroke-linecap="round" fill="none"/>
             <circle cx="156" cy="130" r="7" fill="#f3c9a6"/>
-            <g class="aKnife">
-              <rect x="150" y="128" width="7" height="18" rx="3" fill="#5c3a1e" transform="rotate(35 153 137)"/>
-              <path d="M156 128 L172 112 Q178 118 172 126 L158 134 Z" fill="#cfd6dd"/>
-            </g>
           </g>
-          <!-- قاچ هندونه -->
+          <!-- قاچ هندونه (دست چپ) -->
           <g class="aMelon">
-            <path d="M34 168 A20 20 0 0 1 74 168 L54 148 Z" fill="#e8484f"/>
-            <path d="M34 168 A20 20 0 0 1 74 168" stroke="#2f9e57" stroke-width="5" fill="none"/>
-            <circle cx="50" cy="160" r="2" fill="#2a1216"/>
-            <circle cx="58" cy="162" r="2" fill="#2a1216"/>
-            <circle cx="54" cy="155" r="2" fill="#2a1216"/>
+            <path d="M46 122 A20 20 0 0 1 86 122 L66 102 Z" fill="#e8484f"/>
+            <path d="M46 122 A20 20 0 0 1 86 122" stroke="#2f9e57" stroke-width="5" fill="none"/>
+            <circle cx="62" cy="114" r="2" fill="#2a1216"/>
+            <circle cx="70" cy="116" r="2" fill="#2a1216"/>
+            <circle cx="66" cy="109" r="2" fill="#2a1216"/>
           </g>
-          <!-- نیمهٔ انار -->
+          <!-- نیمهٔ انار (دست راست) -->
           <g class="aPome">
-            <circle cx="34" cy="166" r="14" fill="#e35555"/>
-            <circle cx="34" cy="166" r="10" fill="#f8d0c4"/>
-            <circle cx="30" cy="163" r="2.2" fill="#c22b3d"/>
-            <circle cx="37" cy="163" r="2.2" fill="#c22b3d"/>
-            <circle cx="33" cy="170" r="2.2" fill="#c22b3d"/>
-            <circle cx="39" cy="169" r="2.2" fill="#c22b3d"/>
+            <circle cx="134" cy="108" r="14" fill="#e35555"/>
+            <circle cx="134" cy="108" r="10" fill="#f8d0c4"/>
+            <circle cx="130" cy="105" r="2.2" fill="#c22b3d"/>
+            <circle cx="137" cy="105" r="2.2" fill="#c22b3d"/>
+            <circle cx="133" cy="112" r="2.2" fill="#c22b3d"/>
+            <circle cx="139" cy="111" r="2.2" fill="#c22b3d"/>
           </g>
           <!-- قلب‌ها -->
           <g fill="#ff6b81">
@@ -454,7 +465,16 @@ select,input[type=number],input[type=text]{
           </g>
         </svg>
       </div>
-      <span class="anarakCap" id="anarakCap">انارک: سلام! شب یلداتون پر از خنده و شادی 🌙</span>
+      <div class="anarakPoem" id="anarakPoem">
+        <span class="apIcon" id="apIcon" aria-hidden="true"></span>
+        <div class="apBody">
+          <div class="apVerse" id="apVerse"></div>
+          <div class="apMeta"><span class="apPoet" id="apPoet"></span><span class="apGreet" id="apGreet"></span></div>
+        </div>
+        <button class="apCopy" id="apCopy" aria-label="کپی شعر و تبریک">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
     </div>
     <div class="grid">
       <div class="tool" data-go="compress">
@@ -514,7 +534,7 @@ select,input[type=number],input[type=text]{
         </div>
       </div>
     </div>
-    <div class="foot">پشتیبانی: <a id="supportLink" href="#" target="_blank" rel="noopener"></a><span style="opacity:.6"> · نسخه ۵.۸</span></div>
+    <div class="foot">پشتیبانی: <a id="supportLink" href="#" target="_blank" rel="noopener"></a><span style="opacity:.6"> · نسخه ۵.۹</span></div>
   </section>
 
   <!-- فشرده‌سازی -->
@@ -3025,31 +3045,92 @@ function gaussF32(src, w, h, sigma){
 (function(){
   try{
     const el = document.getElementById('anarak');
-    const cap = document.getElementById('anarakCap');
-    if (!el || !cap) return;
-    const SCENES = [
-      { cls:'',            cap:'انارک: سلام! شب یلداتون پر از خنده و شادی 🌙', ms:6000 },
-      { cls:'s-slice',     cap:'انارک: هندونه رو قاچ می‌کنم… آخ‌جون! 🍉',      ms:6500 },
-      { cls:'s-eat',       cap:'انارک: دانه‌دانهٔ انار، بهترین بخش یلداست ❤️',  ms:6500 }
+    const poemEl = document.getElementById('anarakPoem');
+    const vEl = document.getElementById('apVerse');
+    const pEl = document.getElementById('apPoet');
+    const gEl = document.getElementById('apGreet');
+    const iEl = document.getElementById('apIcon');
+    const cBtn = document.getElementById('apCopy');
+    if (!el || !poemEl || !vEl) return;
+    const I = (inner) => '<svg viewBox="0 0 24 24">' + inner + '</svg>';
+    const ST = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+    const ICONS = {
+      candle: I('<g '+ST+'><path d="M12 3c1.5 1.8 2.2 3 2.2 4.2A2.2 2.2 0 0 1 12 9.4a2.2 2.2 0 0 1-2.2-2.2C9.8 6 10.5 4.8 12 3z" fill="currentColor" stroke="none"/><rect x="9" y="10.5" width="6" height="10.5" rx="1.5"/></g>'),
+      flower: I('<g '+ST+'><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M12 9.4C10 7.2 10 4.6 12 2.8c2 1.8 2 4.4 0 6.6zM12 14.6c2 2.2 2 4.8 0 6.6-2-1.8-2-4.4 0-6.6zM9.4 12C7.2 10 4.6 10 2.8 12c1.8 2 4.4 2 6.6 0zM14.6 12c2.2 2 4.8 2 6.6 0-1.8-2-4.4-2-6.6 0z" fill="currentColor" stroke="none" opacity=".8"/></g>'),
+      star: I('<path fill="currentColor" d="M12 2.5l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L12 16.3l-5.6 3.3 1.4-6.3L3 9l6.4-.6z"/>'),
+      moon: I('<path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>'),
+      book: I('<g '+ST+'><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></g>'),
+      teacup: I('<g '+ST+'><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 5.5c0-1 .8-1.2.8-2M12 5.5c0-1 .8-1.2.8-2"/></g>'),
+      sun: I('<g '+ST+'><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></g>'),
+      heart: I('<path fill="currentColor" d="M12 21S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8C20.5 15 12 21 12 21z"/>'),
+      crescent: I('<g fill="currentColor"><path d="M19 13.5A7.5 7.5 0 0 1 10 4.4 7.5 7.5 0 1 0 19 13.5z"/><path d="M17.5 3.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></g>'),
+      medal: I('<g '+ST+'><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"/></g>'),
+      flag: I('<g '+ST+'><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></g>'),
+      pome: I('<g '+ST+'><circle cx="12" cy="13.5" r="7"/><path d="M12 6.5c.3-1.8 1.2-2.9 2.8-3.5"/><circle cx="10" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="14" cy="13" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></g>')
+    };
+    const POEMS = [
+      { v:['چو درد من سری پیدا ندارد','شب یلدای من فردا ندارد'], poet:'عطار', greet:'شب یلدای شما مبارک!', icon:'candle' },
+      { v:['نظر به روی تو هر بامداد نوروزی‌ست','شب فراق تو هر شب که هست یلدایی‌ست'], poet:'سعدی', greet:'یلدای شما پر از نور و شادی!', icon:'flower' },
+      { v:['شب یلدا همیشه جاودانی است','زمستان را بهار زندگانی است'], poet:'', greet:'یلدایتان پربرکت و ماندگار!', icon:'flower' },
+      { v:['شب یلدا و وصف بی‌مثالش','خداوندا مخواه، هرگز زوالش'], poet:'', greet:'شب یلدای زیبایی داشته باشید!', icon:'star' },
+      { v:['شب یلدا فراتر از همه شب','نبینم هیچ کس افتاده در تب'], poet:'', greet:'یلدای گرم و پر از عشق!', icon:'moon' },
+      { v:['شب یلدا بیا روشن روان شو','به نزد شاعران هم‌زبان شو'], poet:'', greet:'یلدای شما با شعر و آواز همراه!', icon:'book' },
+      { v:['شب یلدا شب سال است ای دل','مرا در انجمن، شعر است محمل'], poet:'', greet:'یلدایی خوش و با هم‌نشینی!', icon:'teacup' },
+      { v:['هست چون صبح آشکارا کاین صباحی چند را','بیم صبح رستخیز است از شب یلدای من'], poet:'خاقانی', greet:'یلدای شما با سپیده‌دم همراه!', icon:'sun' },
+      { v:['شب هجرانت، ای دلبر، شب یلداست پنداری','رخت نوروز و دیدار تو عید ماست پنداری'], poet:'اوحدی مراغه‌ای', greet:'یلدایی پر از امید به دیدار یار!', icon:'heart' },
+      { v:['او بر دوشنبه و تو بر آدینه','تو لیل قدر داری و او یلدا'], poet:'ناصرخسرو', greet:'یلدای شما پر از تقدیر و خیر!', icon:'crescent' },
+      { v:['زلف ماتم دیدگان را شانه‌ای در کار نیست','دست کوته دار ای مهر از شب یلدای من'], poet:'صائب تبریزی', greet:'یلدایی آرام و پر از سکون!', icon:'moon' },
+      { v:['به صاحب دولتی پیوند اگر نامی همی جویی','که از یک چاکری عیسی چنان معروف شد یلدا'], poet:'سنایی', greet:'یلدایی سرشار از عزت و نام نیک!', icon:'medal' },
+      { v:['هنرت چیست جز این ریش که گویی به مثل','شب یلدا بود از بس که درازست و سیاه'], poet:'', greet:'یلدایی با خاطرات ماندگار!', icon:'moon' },
+      { v:['الا به دور زمان تا هزار طعنه رسد','به شام تیره یلدا ز صبح نورانی'], poet:'', greet:'یلدایی که به نور صبح ختم شود!', icon:'sun' },
+      { v:['بس درازستی ای شب یلدا','لیک با زلف دوست کوتاهی'], poet:'', greet:'یلدایی که با عشق کوتاه شود!', icon:'heart' },
+      { v:['روی سپیدش برادر مه گردون','موی سیاهش پسر عم شب یلدا'], poet:'', greet:'یلدای شما پر از زیبایی ماه!', icon:'moon' },
+      { v:['چون از خم زلف چهره بنمایی','خورشید برآید از شب یلدا'], poet:'', greet:'یلدایی روشن همچون خورشید!', icon:'sun' },
+      { v:['رایت شه گفت من آن آیت فتحم که هست','طره رخسار نصرت پرچم یلدای من'], poet:'', greet:'یلدای پیروز و مقتدر!', icon:'flag' },
+      { v:['روز عیشی خواستم زاید چه دانستم که چرخ','حامله دارد به سد ماتم شب یلدای من'], poet:'وحشی بافقی', greet:'یلدایی پر از لحظات عیش و نوش!', icon:'pome' }
     ];
-    let idx = 0, timer = null;
-    function play(i){
-      idx = i % SCENES.length;
-      el.classList.remove('s-slice','s-eat');
-      if (SCENES[idx].cls) el.classList.add(SCENES[idx].cls);
-      cap.style.opacity = '0';
-      setTimeout(() => { cap.textContent = SCENES[idx].cap; cap.style.opacity = '1'; }, 250);
+    let idx = 0, timer = null, cur = null;
+    const hl = t => t.replace(/یلدا/g, '<span class="pYalda">یلدا</span>');
+    function show(i){
+      idx = ((i % POEMS.length) + POEMS.length) % POEMS.length;
+      const pm = POEMS[idx];
+      poemEl.classList.add('apFade');
+      setTimeout(() => {
+        vEl.innerHTML = hl(pm.v[0]) + '<br>' + hl(pm.v[1]);
+        pEl.textContent = pm.poet ? '— ' + pm.poet : '';
+        gEl.textContent = pm.greet;
+        iEl.innerHTML = ICONS[pm.icon] || '';
+        cur = pm;
+        poemEl.classList.remove('apFade');
+      }, 330);
+      el.classList.toggle('s-play', idx % 2 === 1);
       clearTimeout(timer);
-      timer = setTimeout(() => play(idx + 1), SCENES[idx].ms);
+      timer = setTimeout(() => show(idx + 1), 8000);
     }
+    function fallbackCopy(txt, done){
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      ta.remove();
+    }
+    function copyPoem(){
+      if (!cur) return;
+      const txt = cur.v.join('\n') + (cur.poet ? '\n— ' + cur.poet : '') + '\n' + cur.greet;
+      const done = () => { cBtn.classList.add('apDone'); setTimeout(() => cBtn.classList.remove('apDone'), 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+      else fallbackCopy(txt, done);
+    }
+    cBtn.addEventListener('click', e => { e.stopPropagation(); copyPoem(); });
+    el.addEventListener('click', () => { haptic(); show(idx + 1); });
     // فقط وقتی صفحهٔ خانه دیده می‌شود صحنه‌ها بچرخند
     let started = false;
-    const start = () => { if (!started){ started = true; play(0); } };
-    el.addEventListener('click', () => { haptic(); play(idx + 1); });
+    const start = () => { if (!started){ started = true; show(0); } };
+    const stop = () => { clearTimeout(timer); started = false; };
     new MutationObserver(() => {
       const vis = el.offsetParent !== null;
-      if (vis) start();
-      else { clearTimeout(timer); started = false; }
+      if (vis) start(); else stop();
     }).observe(document.body, { attributes:true, subtree:true, attributeFilter:['class','style'] });
     if (el.offsetParent !== null) start();
   }catch(e){}
