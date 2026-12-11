@@ -363,12 +363,20 @@ body.yalda .anarakWrap{display:flex}
 .apVerse .pYaldaG{color:#5ee08a;font-weight:700}
 .apGreet{margin-top:5px;font-size:11.5px;line-height:1.7;color:var(--accent2);min-height:39px}
 .apCopy{flex-shrink:0;width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--hint);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.apSide{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.apNav{display:flex;gap:4px}
+.apCtrl{width:22px;height:22px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--hint);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.apCtrl svg{width:12px;height:12px}
+.apCtrl .icPlay{display:none}
+.apCtrl.apPaused .icPause{display:none}
+.apCtrl.apPaused .icPlay{display:block}
 .apCopy svg{width:15px;height:15px}
 .apCopy.apDone{color:var(--ok);border-color:var(--ok)}
 @media (prefers-reduced-motion:reduce){.anarak *,.anarak{animation:none!important}}
 </style>
 </head>
 <body>
+<script>try{var _d=new Date();if(_d>=new Date(_d.getFullYear(),11,1)&&_d<new Date(_d.getFullYear(),11,22,6,0,0))document.body.classList.add('yalda')}catch(e){}</script>
 
 <header>
   <button class="back" id="backBtn" aria-label="بازگشت">
@@ -474,9 +482,23 @@ body.yalda .anarakWrap{display:flex}
           <div class="apVerse" id="apVerse"></div>
           <div class="apGreet" id="apGreet"></div>
         </div>
-        <button class="apCopy" id="apCopy" aria-label="کپی شعر و تبریک">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        </button>
+        <div class="apSide">
+          <button class="apCopy" id="apCopy" aria-label="کپی شعر و تبریک">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <div class="apNav">
+            <button class="apCtrl" id="apPrev" aria-label="شعر قبلی">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
+            </button>
+            <button class="apCtrl" id="apPause" aria-label="توقف چرخش شعرها">
+              <svg class="icPause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5v14"/><path d="M15 5v14"/></svg>
+              <svg class="icPlay" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="apCtrl" id="apNext" aria-label="شعر بعدی">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="grid">
@@ -537,7 +559,7 @@ body.yalda .anarakWrap{display:flex}
         </div>
       </div>
     </div>
-    <div class="foot">پشتیبانی: <a id="supportLink" href="#" target="_blank" rel="noopener"></a><span style="opacity:.6"> · نسخه ۶.۲</span></div>
+    <div class="foot">پشتیبانی: <a id="supportLink" href="#" target="_blank" rel="noopener"></a><span style="opacity:.6"> · نسخه ۶.۳</span></div>
   </section>
 
   <!-- فشرده‌سازی -->
@@ -3074,7 +3096,7 @@ function gaussF32(src, w, h, sigma){
     const POEMS = [
       { v:['بویِ انار و نغمه‌ی شادی به خانه‌هاست'], greet:'یلدا مبارک؛ شبِ مهر و صفا به‌پاست!', icon:'pome' },
       { v:['به شادی بماناد این بزمِ یار','که روشن شود خانه از مهرِ یار'], greet:'یلدایت خجسته باد و دلت همیشه سربلند!', icon:'star' },
-      { v:['این لحظه‌ی خوش را به غمِ فردا مده','جامی بزن و روشنیِ شب را هَله'], greet:'شب یلدایت پر از لحظه‌های ناب و بی‌تکرار!', icon:'teacup' },
+      { v:['شبِ یلداست و دل یادِ رفیقان می‌کند','بزمِ مهرِ دوستان، شب را چراغان می‌کند'], greet:'یلدایت مبارک؛ بزمِ مهر همیشه برقرار باد!', icon:'star' },
       { v:['چو مهر آید، شبِ دیرینه کوتاه است','چراغِ دل ز نورِ دوست، آگاه است'], greet:'یلدایت مبارک؛ دلت در پناه مهر روشن باد!', icon:'candle' },
       { v:['از شب گذر کن، راهِ روشن در دل است','آن‌کس که عاشق شد، چراغِ منزل است'], greet:'یلدا بر تو مبارک؛ راهت همیشه به روشنایی برسد!', icon:'sun' },
       { v:['شب اگر دراز باشد، شوقِ دیدارم فزون','با تو هر شب، صبحِ شادی می‌دمد از دل برون'], greet:'یلدایت پر از شورِ عشق و شادیِ بی‌پایان!', icon:'heart' },
@@ -3082,7 +3104,7 @@ function gaussF32(src, w, h, sigma){
       { v:['شب از نسیمِ خنده‌ی یاران سحر شود','جامِ محبت از کفِ دل‌ها به در شود'], greet:'یلدایت مبارک؛ فال دلت همیشه نیکو و روشن!', icon:'book' },
       { v:['ز دانه‌دانه‌ی انار، اختران پدیدار','ز بزمِ گرمِ یاران، جهان شود گلزار'], greet:'یلدایت فرخنده؛ خانه‌ات آباد و روزگارت شکوفا!', icon:'star' },
       { v:['چو شمع و ماه درآمیزند در شبِ یار','ز مهر، صبح برآید ز پشتِ پرده‌ی تار'], greet:'یلدا مبارک؛ عشق و آرامش قرین خانه‌ات باد!', icon:'moon' },
-      { v:['دلُم امشب هوایِ خنده‌ی یاران داره','شبِ یلدا چراغی از محبت میاره'], greet:'یلدایت مبارک؛ دلت خوش و لبت خندان باد!', icon:'heart' },
+      { v:['شبِ یلداست و دل از مهرِ یاران گرم و بیدار است','چراغِ عشق روشن کن، که صبحِ وصل در راه است'], greet:'یلدایت مبارک؛ چراغِ دلت همیشه روشن و دلت شاد باد!', icon:'candle' },
       { v:['چو مهرِ دوستان در سینه مأوا می‌کند','شبِ سردِ زمستان را تماشا می‌کند'], greet:'یلدا بر تو مبارک؛ دوستی‌هایت پایدار و دلنشین!', icon:'flower' },
       { v:['به هر دانه‌ی انار، هزاران آرزوست','شبِ یلدا به لبخندِ عزیزان، آرزوست'], greet:'یلدایت شیرین؛ آرزوهای قشنگت یکی‌یکی برآورده باد!', icon:'pome' },
       { v:['شب، آینه‌دارِ رازِ دل‌های ماست','هر شعله، نشانِ راهِ فردای ماست'], greet:'یلدا مبارک؛ رازِ دلت به شادی و آرامش بدل شود!', icon:'candle' },
@@ -3093,16 +3115,14 @@ function gaussF32(src, w, h, sigma){
       { v:['اگرچه شب، بلند و سرد و خاموش است','درونِ خانه، دل از مهر، گرم و پرجوش است'], greet:'یلدایت خجسته؛ گرمای امید همیشه همراهت باشد!', icon:'sun' },
       { v:['انار را دانه کنیم و به روشنایی فکر کنیم','شب را با مهربانی تا سپیده بدرقه کنیم'], greet:'یلدایت مبارک؛ جهانِ دلت پر از رنگ و آرامش باد!', icon:'pome' }
     ];
-    let idx = 0, timer = null, cur = null;
-    let hn = 0;
-    const hl = t => t.replace(/یلدا[ی]*/g, m => '<span class="' + (hn++ % 2 ? 'pYaldaG' : 'pYaldaR') + '">' + m + '</span>');
+    let idx = 0, timer = null, cur = null, paused = false;
+    const hl = t => t.replace(/انار/g, '<span class="pYaldaR">انار</span>').replace(/یلدا[ی]*/g, '<span class="pYaldaG">$&</span>');
     function show(i){
       idx = ((i % POEMS.length) + POEMS.length) % POEMS.length;
       const pm = POEMS[idx];
       iEl.classList.add('apFade');
       bEl.classList.add('apFade');
       setTimeout(() => {
-        hn = 0;
         vEl.innerHTML = hl(pm.v[0]) + (pm.v[1] ? '<br>' + hl(pm.v[1]) : '');
         gEl.innerHTML = hl(pm.greet);
         iEl.innerHTML = ICONS[pm.icon] || '';
@@ -3112,7 +3132,7 @@ function gaussF32(src, w, h, sigma){
       }, 330);
       el.classList.toggle('s-play', idx % 2 === 1);
       clearTimeout(timer);
-      timer = setTimeout(() => show(idx + 1), 8000);
+      if (!paused) timer = setTimeout(() => show(idx + 1), 8000);
     }
     function fallbackCopy(txt, done){
       const ta = document.createElement('textarea');
@@ -3130,6 +3150,19 @@ function gaussF32(src, w, h, sigma){
       else fallbackCopy(txt, done);
     }
     cBtn.addEventListener('click', e => { e.stopPropagation(); copyPoem(); });
+    const nBtn = document.getElementById('apNext');
+    const vBtn = document.getElementById('apPrev');
+    const pBtn = document.getElementById('apPause');
+    nBtn.addEventListener('click', e => { e.stopPropagation(); haptic(); show(idx + 1); });
+    vBtn.addEventListener('click', e => { e.stopPropagation(); haptic(); show(idx - 1); });
+    pBtn.addEventListener('click', e => {
+      e.stopPropagation(); haptic();
+      paused = !paused;
+      pBtn.classList.toggle('apPaused', paused);
+      pBtn.setAttribute('aria-label', paused ? 'پخش چرخش شعرها' : 'توقف چرخش شعرها');
+      clearTimeout(timer);
+      if (!paused) timer = setTimeout(() => show(idx + 1), 8000);
+    });
     el.addEventListener('click', () => { haptic(); show(idx + 1); });
     // فقط وقتی صفحهٔ خانه دیده می‌شود صحنه‌ها بچرخند
     let started = false;
