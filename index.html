@@ -71,6 +71,7 @@ body{
   direction:rtl;text-align:right;line-height:1.75;font-size:15px;
   padding-bottom:132px;
   -webkit-tap-highlight-color:transparent;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
 }
 header{
   position:sticky;top:0;z-index:20;
@@ -352,13 +353,13 @@ body.yalda .anarakWrap{display:flex}
 @keyframes aFloat{0%{opacity:0;transform:translateY(8px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-30px) scale(1)}}
 
 /* کارت شعر انارک */
-.anarakPoem{position:relative;display:flex;align-items:center;gap:8px;width:100%;max-width:none;margin:0;padding:36px 12px 10px;min-height:106px;box-sizing:border-box;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 20%,var(--card)),color-mix(in srgb,var(--accent2) 12%,var(--card)));border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));border-radius:14px;box-shadow:var(--shadow)}
+.anarakPoem{position:relative;display:flex;align-items:center;gap:6px;width:100%;max-width:none;margin:0;padding:36px 10px 10px;min-height:106px;box-sizing:border-box;background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 20%,var(--card)),color-mix(in srgb,var(--accent2) 12%,var(--card)));border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));border-radius:14px;box-shadow:var(--shadow)}
 .anarakPoem.apFade{opacity:0}
 .apIcon{flex-shrink:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent2) 22%,transparent);border-radius:9px;transition:opacity .33s}
 .apBody{transition:opacity .33s}
 .apIcon svg{width:19px;height:19px}
 .apBody{flex:1;min-width:0}
-.apVerse{font-size:clamp(11.5px,3.5vw,13px);line-height:2;color:var(--text);white-space:nowrap;min-height:52px}
+.apVerse{font-size:clamp(11px,3.1vw,12px);line-height:2;color:var(--text);white-space:nowrap;min-height:52px;overflow:hidden;text-overflow:ellipsis}
 .apVerse .pYaldaR{color:#ff6b6b;font-weight:700}
 .apVerse .pYaldaG{color:#5ee08a;font-weight:700}
 .apGreet{margin-top:5px;font-size:11.5px;line-height:1.7;color:var(--accent2);min-height:39px}
@@ -483,9 +484,6 @@ body.yalda .anarakWrap{display:flex}
           <div class="apGreet" id="apGreet"></div>
         </div>
         <div class="apSide">
-          <button class="apCopy" id="apCopy" aria-label="کپی شعر و تبریک">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          </button>
           <div class="apNav">
             <button class="apCtrl" id="apPrev" aria-label="شعر قبلی">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg>
@@ -498,6 +496,9 @@ body.yalda .anarakWrap{display:flex}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></svg>
             </button>
           </div>
+          <button class="apCopy" id="apCopy" aria-label="کپی شعر و تبریک">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
         </div>
       </div>
     </div>
@@ -559,7 +560,7 @@ body.yalda .anarakWrap{display:flex}
         </div>
       </div>
     </div>
-    <div class="foot">پشتیبانی: <a id="supportLink" href="#" target="_blank" rel="noopener"></a><span style="opacity:.6"> · نسخه ۶.۳</span></div>
+    <div class="foot">پشتیبانی: <a id="supportLink" href="#" target="_blank" rel="noopener"></a><span style="opacity:.6"> · نسخه ۶.۴</span></div>
   </section>
 
   <!-- فشرده‌سازی -->
